@@ -1,0 +1,77 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+jobs:
+  setup:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 8
+  a1:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 8
+  a2:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 8
+  a3:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 8
+  a4:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 8
+  a5:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 8
+  b1:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 12
+  b2:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 12
+  b3:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 12
+      - run: test "${{ github.run_attempt }}" != 1
+  b4:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 12
+  b5:
+    if: github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 12
+  ci-gate:
+    if: always() && github.event.pull_request.draft == false && github.event.action != 'labeled'
+    needs: [b1, b2, b3, b4, b5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = false

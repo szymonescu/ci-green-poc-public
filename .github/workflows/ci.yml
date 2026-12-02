@@ -1,0 +1,76 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+jobs:
+  setup:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 15
+  a1:
+    if: github.event.pull_request.draft == false
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 15
+  a2:
+    if: github.event.pull_request.draft == false
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 15
+  a3:
+    if: github.event.pull_request.draft == false
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 15
+  a4:
+    if: github.event.pull_request.draft == false
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 15
+  a5:
+    if: github.event.pull_request.draft == false
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 15
+  b1:
+    if: github.event.pull_request.draft == false
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 25
+  b2:
+    if: github.event.pull_request.draft == false
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 25
+  b3:
+    if: github.event.pull_request.draft == false
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 25
+  b4:
+    if: github.event.pull_request.draft == false
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 25
+  b5:
+    if: github.event.pull_request.draft == false
+    needs: [a1, a2, a3, a4, a5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 25
+  ci-gate:
+    if: always() && github.event.pull_request.draft == false
+    needs: [b1, b2, b3, b4, b5]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = false
